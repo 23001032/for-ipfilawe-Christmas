@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Ipfilawe • Christmas 2026</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Playfair Display, Cormorant Garamond, Pinyon Script, Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Inter:wght@300;400;500;600&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            wine: '#2b0910',
+            velvet: '#4a0e17',
+            crimson: '#7a1c2a',
+            gold: '#d4af37',
+            goldLight: '#f0d78c',
+            blush: '#f2c6c2',
+            ivory: '#faf3ec',
+            ivoryDeep: '#f1e4d6',
+            ink: '#3a1c21',
+          },
+          fontFamily: {
+            display: ['"Playfair Display"', 'Georgia', 'serif'],
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            script: ['"Pinyon Script"', 'cursive'],
+            sans: ['"Inter"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* =========================================================
+       BASE VELVET BURGUNDY ATMOSPHERE
+    ========================================================== */
+    html {
+      scroll-behavior: smooth;
+      background-color: #2b0910;
+      color: #faf3ec;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 20% 10%, rgba(122, 28, 42, 0.55) 0%, transparent 45%),
+        radial-gradient(circle at 80% 35%, rgba(212, 175, 55, 0.12) 0%, transparent 42%),
+        radial-gradient(circle at 50% 85%, rgba(74, 14, 23, 0.8) 0%, transparent 60%),
+        linear-gradient(170deg, #3c0a14 0%, #2b0910 52%, #1d050a 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Hairline champagne-gold borders */
+    .gold-border {
+      border: 1px solid rgba(212, 175, 55, 0.35);
+    }
+    .gold-border-strong {
+      border: 1px solid rgba(212, 175, 55, 0.65);
+    }
+
+    /* Creamy ivory parchment letter card */
+    .parchment-card {
+      background: linear-gradient(165deg, #fffaf5 0%, #faf3ec 55%, #f2e4d5 100%);
+      box-shadow:
+        0 28px 70px rgba(10, 1, 3, 0.65),
+        inset 0 0 0 1px rgba(212, 175, 55, 0.45),
+        inset 0 0 48px rgba(122, 28, 42, 0.06);
+      position: relative;
+    }
+
+    .parchment-inner {
+      border: 1px solid rgba(212, 175, 55, 0.52);
+    }
+
+    /* Luxury velvet card */
+    .velvet-card {
+      background: linear-gradient(155deg, rgba(74, 14, 23, 0.88) 0%, rgba(43, 9, 16, 0.94) 100%);
+      box-shadow:
+        0 18px 45px rgba(0, 0, 0, 0.45),
+        inset 0 0 0 1px rgba(212, 175, 55, 0.28);
+    }
+
+    /* Ornate Wax Seal & Velvet Ribbon */
+    @keyframes sealPulse {
+      0%, 100% {
+        box-shadow:
+          0 12px 34px rgba(0, 0, 0, 0.55),
+          0 0 0 0 rgba(212, 175, 55, 0.48),
+          inset 0 2px 10px rgba(240, 215, 140, 0.35);
+      }
+      50% {
+        box-shadow:
+          0 16px 40px rgba(0, 0, 0, 0.62),
+          0 0 0 12px rgba(212, 175, 55, 0),
+          inset 0 2px 14px rgba(240, 215, 140, 0.55);
+      }
+    }
+
+    .wax-seal-btn {
+      background: radial-gradient(circle at 32% 28%, #9b2638 0%, #7a1c2a 52%, #420b14 100%);
+      animation: sealPulse 3s ease-in-out infinite;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .wax-seal-btn:hover {
+      transform: scale(1.06);
+    }
+    .wax-seal-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* Delicate ribbon shimmer */
+    .velvet-ribbon-h {
+      background: linear-gradient(90deg, rgba(212, 175, 55, 0.1) 0%, rgba(212, 175, 55, 0.72) 50%, rgba(212, 175, 55, 0.1) 100%);
+    }
+    .velvet-ribbon-v {
+      background: linear-gradient(180deg, rgba(212, 175, 55, 0.08) 0%, rgba(212, 175, 55, 0.65) 50%, rgba(212, 175, 55, 0.08) 100%);
+    }
+
+    /* 3D Flip Envelopes */
+    .flip-card {
+      perspective: 1100px;
+      cursor: pointer;
+    }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.78s cubic-bezier(0.23, 1, 0.32, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card.is-flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 1rem;
+    }
+    .flip-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Floating accents */
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-7px) rotate(3deg); }
+    }
+    .animate-float-soft {
+      animation: floatSoft 5.4s ease-in-out infinite;
+    }
+    .animate-float-delayed {
+      animation: floatSoft 6.6s ease-in-out 1.2s infinite;
+    }
+
+    /* Reveal animation */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .reveal-in {
+      animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Music Equalizer Bars */
+    @keyframes eqBar {
+      0%, 100% { height: 4px; }
+      50% { height: 14px; }
+    }
+    .eq-bar {
+      width: 2.5px;
+      border-radius: 999px;
+      background-color: #f0d78c;
+      height: 4px;
+      transition: height 0.2s ease;
+    }
+    .eq-playing .eq-bar:nth-child(1) { animation: eqBar 0.7s ease-in-out infinite; }
+    .eq-playing .eq-bar:nth-child(2) { animation: eqBar 0.95s ease-in-out 0.15s infinite; }
+    .eq-playing .eq-bar:nth-child(3) { animation: eqBar 0.65s ease-in-out 0.3s infinite; }
+
+    /* Candle flame flicker */
+    @keyframes flameFlicker {
+      0%, 100% { transform: scale(1) rotate(-1deg); filter: drop-shadow(0 0 18px rgba(240, 215, 140, 0.85)); }
+      50% { transform: scale(1.08, 0.95) rotate(1.5deg); filter: drop-shadow(0 0 28px rgba(212, 175, 55, 1)); }
+    }
+    .candle-lit-flame {
+      animation: flameFlicker 1.8s ease-in-out infinite;
+    }
+
+    /* Heart burst animation */
+    @keyframes burstRise {
+      0% { transform: translate(0, 0) scale(0.6); opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) scale(1.25); opacity: 0; }
+    }
+    .burst-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 60;
+      animation: burstRise 1.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Smooth Toast */
+    .toast {
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+  </style>
+</head>
+<body class="font-serif text-ivory selection:bg-gold/30 selection:text-ivory">
+
+  <!-- Background Snow & Champagne-Gold Dust Canvas -->
+  <canvas id="dustCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+  <!-- Optional Local Audio Element (Place music.mp3 beside index.html on GitHub Pages) -->
+  <audio id="bgMusic" loop preload="none">
+    <source src="music.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- Floating Top Controls: Snow/Gold-Dust Toggle & "Our Song" Pill -->
+  <div class="fixed top-4 right-4 z-50 flex items-center gap-2.5">
+    <!-- Our Song Music Pill -->
+    <button
+      id="musicToggle"
+      type="button"
+      aria-label="Play or pause our song"
+      class="flex items-center gap-2.5 px-3.5 py-2 rounded-full bg-wine/80 backdrop-blur-md gold-border text-ivory hover:bg-velvet hover:border-goldLight transition active:scale-95 shadow-xl cursor-pointer"
+    >
+      <div id="eqContainer" class="flex items-end gap-[2.5px] h-3.5 w-3.5 justify-center">
+        <span class="eq-bar"></span>
+        <span class="eq-bar"></span>
+        <span class="eq-bar"></span>
+      </div>
+      <span id="musicLabel" class="font-sans text-[10px] tracking-[0.18em] uppercase text-goldLight">
+        Our Song
+      </span>
+    </button>
+
+    <!-- Snow / Gold Dust Toggle -->
+    <button
+      id="dustToggle"
+      type="button"
+      aria-label="Toggle falling gold dust and snow"
+      title="Toggle Gold Dust & Snow"
+      class="w-9 h-9 rounded-full bg-wine/80 backdrop-blur-md gold-border text-goldLight flex items-center justify-center shadow-xl hover:bg-velvet hover:border-goldLight transition active:scale-95 cursor-pointer"
+    >
+      <svg id="dustIconOn" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+        <path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93 4.93 19.07"/>
+      </svg>
+      <svg id="dustIconOff" class="w-4 h-4 hidden opacity-50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+        <line x1="2" y1="2" x2="22" y2="22"></line>
+        <path d="M12 2v4M12 18v4M2 12h4M18 12h4"></path>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Toast Notification (replaces alert()) -->
+  <div
+    id="toast"
+    class="toast fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-wine/95 gold-border-strong text-ivory font-sans text-[11px] tracking-[0.16em] uppercase shadow-2xl opacity-0 pointer-events-none translate-y-3 whitespace-nowrap"
+  ></div>
+
+  <!-- =========================================================
+       1. OPENING EXPERIENCE: THE VELVET RIBBON SEAL
+  ========================================================== -->
+  <section
+    id="velvetCover"
+    class="relative z-10 min-h-screen w-full flex flex-col items-center justify-center px-5 py-14 transition-all duration-700"
+  >
+    <!-- Subtle Full-Screen Crossed Champagne Ribbon Lines -->
+    <div class="velvet-ribbon-h fixed left-0 right-0 top-1/2 -translate-y-1/2 h-px pointer-events-none opacity-45"></div>
+    <div class="velvet-ribbon-v fixed top-0 bottom-0 left-1/2 -translate-x-1/2 w-px pointer-events-none opacity-45"></div>
+
+    <div class="w-full max-w-md velvet-card rounded-3xl p-4 sm:p-5 text-center relative overflow-hidden">
+      <div class="parchment-inner rounded-2xl px-6 py-12 sm:py-16 flex flex-col items-center relative">
+
+        <!-- Corner Flourishes -->
+        <span class="text-gold/50 text-xs absolute top-5 left-5">✦</span>
+        <span class="text-gold/50 text-xs absolute top-5 right-5">✦</span>
+        <span class="text-gold/50 text-xs absolute bottom-5 left-5">✦</span>
+        <span class="text-gold/50 text-xs absolute bottom-5 right-5">✦</span>
+
+        <p class="font-sans text-[10px] tracking-[0.3em] uppercase text-goldLight/90 mb-4">
+          Wrapped in Velvet For
+        </p>
+
+        <h1 class="font-script text-6xl sm:text-7xl text-ivory leading-none mb-2 drop-shadow">
+          Ipfilawe
+        </h1>
+
+        <div class="flex items-center gap-3 my-4">
+          <span class="w-10 h-px bg-gold/50"></span>
+          <span class="font-sans text-[10px] tracking-[0.26em] uppercase text-gold">
+            Christmas 2026
+          </span>
+          <span class="w-10 h-px bg-gold/50"></span>
+        </div>
+
+        <p class="font-serif italic text-xl text-blush/90 leading-relaxed max-w-xs mb-10">
+          For the one who loves burgundy—and turned my ordinary days into something unforgettable.
+        </p>
+
+        <!-- Glowing Burgundy Wax Seal Button -->
+        <button
+          id="unwrapBtn"
+          type="button"
+          class="wax-seal-btn w-32 h-32 rounded-full border-2 border-goldLight/70 flex flex-col items-center justify-center text-ivory cursor-pointer select-none"
+        >
+          <svg class="w-6 h-6 text-goldLight mb-1.5" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+          <span class="font-sans text-[9px] tracking-[0.24em] uppercase leading-tight text-ivory">
+            Unwrap
+          </span>
+        </button>
+
+        <p class="font-sans text-[10px] tracking-[0.22em] uppercase text-ivory/50 mt-8">
+          Tap the seal to untie the ribbon
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       MAIN EDITORIAL EXPERIENCE
+  ========================================================== -->
+  <main id="editorialMain" class="relative z-10 hidden w-full max-w-4xl mx-auto px-4 sm:px-6 pt-16 pb-24 space-y-24">
+
+    <!-- 2. HERO SECTION -->
+    <header class="text-center reveal-in pt-4">
+      <p class="font-sans text-[11px] tracking-[0.32em] uppercase text-gold mb-4">
+        A Christmas Keepsake • 2026
+      </p>
+
+      <h1 class="font-display text-4xl sm:text-6xl text-ivory font-normal tracking-tight leading-tight mb-3">
+        Merry Christmas,
+        <span class="block font-script text-6xl sm:text-7xl text-goldLight font-normal mt-1">
+          Ipfilawe
+        </span>
+      </h1>
+
+      <div class="flex items-center justify-center gap-4 my-6">
+        <span class="w-14 h-px bg-gold/45"></span>
+        <svg class="w-4 h-4 text-blush" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+        <span class="w-14 h-px bg-gold/45"></span>
+      </div>
+
+      <p class="font-serif italic text-xl sm:text-2xl text-blush/95 max-w-xl mx-auto leading-relaxed">
+        “Every color in the room fades when you walk in—especially in burgundy.”
+      </p>
+    </header>
+
+    <!-- 3. EDITORIAL GALLERY: "IN YOUR SHADE" -->
+    <section id="gallerySection" class="reveal-in">
+      <div class="text-center mb-12">
+        <p class="font-sans text-[10px] tracking-[0.32em] uppercase text-gold mb-2">
+          Editorial Gallery
+        </p>
+        <h2 class="font-display italic text-3xl sm:text-5xl text-ivory mb-3">
+          In Your Shade
+        </h2>
+        <p class="font-serif text-lg text-ivory/75 max-w-md mx-auto leading-relaxed">
+          Tap any frame to read the note behind it, or tap <span class="text-goldLight">Swap Photo</span> to preview your favorite pictures of her right here.
+        </p>
+      </div>
+
+      <div id="editorialGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+        <!-- Populated by JavaScript -->
+      </div>
+    </section>
+
+    <!-- 4. INTERACTIVE "12 SHADES OF US" ENVELOPES -->
+    <section id="envelopesSection" class="reveal-in">
+      <div class="text-center mb-12">
+        <p class="font-sans text-[10px] tracking-[0.32em] uppercase text-gold mb-2">
+          Twelve Sealed Promises
+        </p>
+        <h2 class="font-display italic text-3xl sm:text-5xl text-ivory mb-3">
+          12 Shades of Us
+        </h2>
+        <p class="font-serif text-lg text-ivory/75 max-w-md mx-auto">
+          Tap each burgundy envelope to reveal a reason I love you or a Christmas promise just for you.
+        </p>
+      </div>
+
+      <div id="envelopesGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-4 sm:gap-5">
+        <!-- Populated by JavaScript -->
+      </div>
+    </section>
+
+    <!-- 5. THE BURGUNDY PARCHMENT CHRISTMAS LETTER -->
+    <section id="letterSection" class="reveal-in">
+      <div class="parchment-card rounded-3xl p-3.5 sm:p-5 max-w-xl mx-auto">
+        <div class="parchment-inner rounded-2xl px-6 sm:px-11 py-12 sm:py-16 text-center relative overflow-hidden">
+
+          <!-- Delicate floating burgundy & gold hearts -->
+          <svg class="w-4 h-4 text-gold/60 absolute top-6 left-6 animate-float-soft" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+          <svg class="w-5 h-5 text-crimson/70 absolute top-14 right-7 animate-float-delayed" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+          <svg class="w-3.5 h-3.5 text-crimson/40 absolute bottom-20 left-7 animate-float-soft" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+
+          <!-- Top divider -->
+          <div class="flex items-center justify-center gap-3 mb-7">
+            <span class="w-10 h-px bg-gold/60"></span>
+            <span class="text-crimson text-sm">✦</span>
+            <span class="w-10 h-px bg-gold/60"></span>
+          </div>
+
+          <p class="font-sans text-[10px] tracking-[0.28em] uppercase text-crimson/75 mb-3">
+            A Christmas Letter
+          </p>
+
+          <h2 class="font-script text-5xl sm:text-6xl text-crimson mb-7">
+            My heart is yours.
+          </h2>
+
+          <div class="font-serif text-lg sm:text-[1.24rem] text-ink/90 leading-relaxed space-y-5">
+            <p>
+              Thank you for choosing me — I still smile every time I think about your reply.
+            </p>
+            <p>
+              This Christmas, I wanted to wrap this space in your favorite shade of burgundy, because that’s exactly how loving you feels to me: deep, warm, effortless, and rich with quiet joy.
+            </p>
+            <p>
+              I can’t wait to keep building this life with you — every ordinary day, every quiet moment, every tomorrow. You are my favorite place to return to, and my favorite wish come true.
+            </p>
+          </div>
+
+          <div class="flex items-center justify-center gap-3 my-8">
+            <span class="w-8 h-px bg-gold/55"></span>
+            <svg class="w-3.5 h-3.5 text-crimson" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+            <span class="w-8 h-px bg-gold/55"></span>
+          </div>
+
+          <p class="font-display italic text-2xl sm:text-3xl text-crimson mb-2">
+            Merry Christmas, my love.
+          </p>
+          <p class="font-sans text-[10px] tracking-[0.22em] uppercase text-ink/55">
+            Always yours • Christmas 2026
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. INTERACTIVE FINALE: "LIGHT A CHRISTMAS WISH" -->
+    <section id="finaleSection" class="reveal-in pb-6">
+      <div class="velvet-card rounded-3xl p-4 sm:p-5 max-w-lg mx-auto text-center">
+        <div class="parchment-inner rounded-2xl px-6 py-12 sm:py-14 flex flex-col items-center">
+          <p class="font-sans text-[10px] tracking-[0.3em] uppercase text-gold mb-4">
+            One Last Moment
+          </p>
+
+          <h2 class="font-display italic text-3xl sm:text-4xl text-ivory mb-4">
+            Light a Christmas Wish
+          </h2>
+
+          <!-- Interactive Burgundy & Gold Candle SVG -->
+          <div class="my-5 flex flex-col items-center">
+            <svg id="candleSvg" class="w-20 h-28" viewBox="0 0 80 120" fill="none">
+              <!-- Flame (hidden glow until lit) -->
+              <g id="candleFlame" class="opacity-35 transition-all duration-700 origin-[40px_28px]">
+                <path d="M40 6C40 6 51 20 51 29C51 35 46 40 40 40C34 40 29 35 29 29C29 20 40 6 40 6Z" fill="#f0d78c"/>
+                <path d="M40 16C40 16 46 24 46 29C46 32.5 43.3 35 40 35C36.7 35 34 32.5 34 29C34 24 40 16 40 16Z" fill="#fffaf5"/>
+              </g>
+              <!-- Wick -->
+              <rect x="38.5" y="38" width="3" height="8" rx="1" fill="#d4af37"/>
+              <!-- Wax Body -->
+              <rect x="24" y="45" width="32" height="58" rx="5" fill="#7a1c2a" stroke="#d4af37" stroke-width="1.2"/>
+              <path d="M24 54C29 58 34 52 40 56C46 60 51 53 56 56" stroke="#faf3ec" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round"/>
+              <!-- Brass Saucer -->
+              <ellipse cx="40" cy="106" rx="28" ry="6" fill="#d4af37"/>
+              <ellipse cx="40" cy="104" rx="22" ry="3.5" fill="#4a0e17"/>
+            </svg>
+          </div>
+
+          <button
+            id="lightWishBtn"
+            type="button"
+            class="px-7 py-3 rounded-full bg-crimson border border-goldLight/70 text-ivory font-sans text-[11px] tracking-[0.22em] uppercase shadow-xl hover:bg-velvet hover:scale-105 active:scale-95 transition cursor-pointer mb-6"
+          >
+            Light a Wish for Us
+          </button>
+
+          <!-- Revealed Glowing Wish Card -->
+          <div
+            id="wishCard"
+            class="hidden w-full parchment-card rounded-2xl px-5 py-6 mb-7 text-center reveal-in"
+          >
+            <p class="font-display italic text-xl sm:text-2xl text-crimson leading-snug mb-2">
+              “May every Christmas from here feel just like home — with you.”
+            </p>
+            <p class="font-sans text-[10px] tracking-[0.18em] uppercase text-ink/60">
+              Screenshot this &amp; send it when you're ready
+            </p>
+          </div>
+
+          <!-- Secondary Actions: Send a Hug Back & Replay -->
+          <div class="flex flex-wrap items-center justify-center gap-3 mt-1">
+            <button
+              id="hugBtn"
+              type="button"
+              class="px-5 py-2.5 rounded-full bg-wine/80 gold-border text-blush font-sans text-[10px] tracking-[0.2em] uppercase hover:bg-crimson/60 hover:text-ivory transition active:scale-95 cursor-pointer"
+            >
+              Send a Hug Back ♥
+            </button>
+            <button
+              id="replayBtn"
+              type="button"
+              class="px-5 py-2.5 rounded-full border border-ivory/25 text-ivory/80 font-sans text-[10px] tracking-[0.2em] uppercase hover:border-goldLight hover:text-goldLight transition active:scale-95 cursor-pointer"
+            >
+              Replay Experience
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="text-center pb-4">
+      <p class="font-sans text-[10px] tracking-[0.28em] uppercase text-ivory/40">
+        Made with all my love for Ipfilawe • Christmas 2026
+      </p>
+    </footer>
+  </main>
+
+  <!-- =========================================================
+       FULLSCREEN EDITORIAL LIGHTBOX MODAL
+  ========================================================== -->
+  <div
+    id="lightbox"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-wine/92 backdrop-blur-md"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="velvet-card rounded-3xl p-3 sm:p-4 max-w-md w-full relative">
+      <button
+        id="closeLightbox"
+        type="button"
+        aria-label="Close photo"
+        class="absolute -top-3 -right-3 w-9 h-9 rounded-full bg-crimson text-ivory border border-goldLight flex items-center justify-center shadow-lg hover:bg-velvet transition cursor-pointer"
+      >
+        ✕
+      </button>
+
+      <div class="parchment-inner rounded-2xl p-4 sm:p-5 text-center">
+        <div class="w-full aspect-[4/5] rounded-xl overflow-hidden bg-wine mb-4 gold-border">
+          <img id="lightboxImg" src="" alt="Ipfilawe portrait" class="w-full h-full object-cover" />
+        </div>
+        <p id="lightboxNumber" class="font-sans text-[10px] tracking-[0.28em] uppercase text-gold mb-1"></p>
+        <h3 id="lightboxTitle" class="font-display italic text-2xl text-ivory mb-2"></h3>
+        <p id="lightboxNote" class="font-serif text-lg text-blush/90 leading-relaxed"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================
+       1. BACKGROUND SNOW & CHAMPAGNE-GOLD DUST CANVAS
+    ========================================================== */
+    const dustCanvas = document.getElementById('dustCanvas');
+    const ctx = dustCanvas.getContext('2d');
+    let dustEnabled = true;
+    let particles = [];
+
+    function resizeDustCanvas() {
+      dustCanvas.width = window.innerWidth;
+      dustCanvas.height = window.innerHeight;
+    }
+
+    function createParticles() {
+      particles = [];
+      const count = Math.min(85, Math.floor(window.innerWidth / 14));
+      for (let i = 0; i < count; i++) {
+        const type = Math.random();
+        particles.push({
+          x: Math.random() * dustCanvas.width,
+          y: Math.random() * dustCanvas.height,
+          r: type < 0.35 ? Math.random() * 2.2 + 0.9 : Math.random() * 1.8 + 0.7,
+          speedY: type < 0.35 ? Math.random() * 0.25 + 0.08 : Math.random() * 0.55 + 0.2,
+          speedX: (Math.random() - 0.5) * 0.3,
+          opacity: Math.random() * 0.55 + 0.2,
+          phase: Math.random() * Math.PI * 2,
+          phaseSpeed: Math.random() * 0.025 + 0.008,
+          color: type < 0.48 ? '212, 175, 55' : type < 0.78 ? '242, 198, 194' : '250, 243, 236',
+        });
+      }
+    }
+
+    function animateDust() {
+      ctx.clearRect(0, 0, dustCanvas.width, dustCanvas.height);
+      if (dustEnabled) {
+        for (const p of particles) {
+          p.phase += p.phaseSpeed;
+          const alpha = p.opacity * (0.6 + 0.4 * Math.sin(p.phase));
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${p.color}, ${alpha})`;
+          ctx.fill();
+
+          p.y += p.speedY;
+          p.x += p.speedX + Math.sin(p.phase) * 0.14;
+
+          if (p.y > dustCanvas.height + 8) {
+            p.y = -8;
+            p.x = Math.random() * dustCanvas.width;
+          }
+          if (p.x > dustCanvas.width + 8) p.x = -8;
+          if (p.x < -8) p.x = dustCanvas.width + 8;
+        }
+      }
+      requestAnimationFrame(animateDust);
+    }
+
+    window.addEventListener('resize', () => {
+      resizeDustCanvas();
+      createParticles();
+    });
+
+    const dustToggle = document.getElementById('dustToggle');
+    const dustIconOn = document.getElementById('dustIconOn');
+    const dustIconOff = document.getElementById('dustIconOff');
+
+    dustToggle.addEventListener('click', () => {
+      dustEnabled = !dustEnabled;
+      dustIconOn.classList.toggle('hidden', !dustEnabled);
+      dustIconOff.classList.toggle('hidden', dustEnabled);
+      showToast(dustEnabled ? 'Gold dust & snow on' : 'Backdrop paused');
+    });
+
+    /* =========================================================
+       2. TOAST NOTIFICATION HELPER
+    ========================================================== */
+    const toastEl = document.getElementById('toast');
+    let toastTimeout = null;
+
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.remove('opacity-0', 'translate-y-3', 'pointer-events-none');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toastEl.classList.add('opacity-0', 'translate-y-3', 'pointer-events-none');
+      }, 2700);
+    }
+
+    /* =========================================================
+       3. "OUR SONG" FLOATING MUSIC TOGGLE
+          Drop a file named `music.mp3` in the same folder as
+          index.html when you upload to GitHub Pages.
+    ========================================================== */
+    const bgMusic = document.getElementById('bgMusic');
+    const musicToggle = document.getElementById('musicToggle');
+    const eqContainer = document.getElementById('eqContainer');
+    const musicLabel = document.getElementById('musicLabel');
+    let isMusicPlaying = false;
+
+    musicToggle.addEventListener('click', async () => {
+      if (!isMusicPlaying) {
+        try {
+          await bgMusic.play();
+          isMusicPlaying = true;
+          eqContainer.classList.add('eq-playing');
+          musicLabel.textContent = 'Playing';
+          showToast('Playing our song');
+        } catch (err) {
+          // Graceful visual toggle even before music.mp3 is added
+          isMusicPlaying = true;
+          eqContainer.classList.add('eq-playing');
+          musicLabel.textContent = 'Our Song';
+          showToast('Add music.mp3 next to index.html to play audio');
+        }
+      } else {
+        bgMusic.pause();
+        isMusicPlaying = false;
+        eqContainer.classList.remove('eq-playing');
+        musicLabel.textContent = 'Our Song';
+      }
+    });
+
+    /* =========================================================
+       4. OPENING EXPERIENCE: UNWRAP & REPLAY
+    ========================================================== */
+    const velvetCover = document.getElementById('velvetCover');
+    const editorialMain = document.getElementById('editorialMain');
+    const unwrapBtn = document.getElementById('unwrapBtn');
+    const replayBtn = document.getElementById('replayBtn');
+
+    unwrapBtn.addEventListener('click', () => {
+      velvetCover.style.opacity = '0';
+      velvetCover.style.transform = 'scale(1.03)';
+      setTimeout(() => {
+        velvetCover.classList.add('hidden');
+        editorialMain.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        spawnBurst(window.innerWidth / 2, window.innerHeight / 2, 'gold', 18);
+      }, 540);
+    });
+
+    replayBtn.addEventListener('click', () => {
+      editorialMain.classList.add('hidden');
+      velvetCover.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      requestAnimationFrame(() => {
+        velvetCover.style.opacity = '1';
+        velvetCover.style.transform = 'scale(1)';
+      });
+    });
+
+    /* =========================================================
+       5. EDITORIAL GALLERY: "IN YOUR SHADE"
+          To publish her real photos on GitHub Pages:
+          1. Create an `images` folder next to `index.html`.
+          2. Add `photo1.jpg` through `photo6.jpg`.
+          3. Each frame also has a "Swap Photo" button so you can
+             preview photos right in the browser before uploading.
+    ========================================================== */
+    const galleryItems = [
+      {
+        num: '01',
+        id: 'photo1',
+        src: 'images/photo1.jpg',
+        fallback: 'https://placehold.co/600x750/4a0e17/f0d78c?text=01.+Ipfilawe',
+        title: 'My Favorite View',
+        note: 'Somehow you make every ordinary moment look like a frame from my favorite film.',
+      },
+      {
+        num: '02',
+        id: 'photo2',
+        src: 'images/photo2.jpg',
+        fallback: 'https://placehold.co/600x750/3c0a14/f2c6c2?text=02.+Pure+Warmth',
+        title: 'Pure Warmth',
+        note: 'There is a quiet softness in your smile that makes the whole room slow down.',
+      },
+      {
+        num: '03',
+        id: 'photo3',
+        src: 'images/photo3.jpg',
+        fallback: 'https://placehold.co/600x750/5a1320/faf3ec?text=03.+Effortlessly+You',
+        title: 'Effortlessly You',
+        note: 'Graceful, kind, and unforgettable without ever having to try.',
+      },
+      {
+        num: '04',
+        id: 'photo4',
+        src: 'images/photo4.jpg',
+        fallback: 'https://placehold.co/600x750/4a0e17/f2c6c2?text=04.+In+Your+Shade',
+        title: 'In Your Shade',
+        note: 'Burgundy looks good on everyone—until you wear it and own the entire color.',
+      },
+      {
+        num: '05',
+        id: 'photo5',
+        src: 'images/photo5.jpg',
+        fallback: 'https://placehold.co/600x750/3c0a14/f0d78c?text=05.+Quiet+Magic',
+        title: 'Quiet Magic',
+        note: 'Thank you for choosing me and turning quiet moments into my favorite memories.',
+      },
+      {
+        num: '06',
+        id: 'photo6',
+        src: 'images/photo6.jpg',
+        fallback: 'https://placehold.co/600x750/5a1320/f0d78c?text=06.+Every+Tomorrow',
+        title: 'Every Tomorrow',
+        note: 'Here is to this Christmas—and every season we get to build together.',
+      },
+    ];
+
+    const editorialGrid = document.getElementById('editorialGrid');
+
+    function renderGallery() {
+      editorialGrid.innerHTML = '';
+      galleryItems.forEach((item) => {
+        const card = document.createElement('article');
+        card.className = 'velvet-card rounded-2xl p-3 flex flex-col transition-transform duration-500 hover:-translate-y-1.5';
+
+        card.innerHTML = `
+          <button type="button" class="open-modal w-full text-left group cursor-pointer focus:outline-none">
+            <div class="w-full aspect-[4/5] rounded-xl overflow-hidden bg-wine gold-border relative">
+              <img
+                id="img-${item.id}"
+                src="${item.src}"
+                onerror="this.onerror=null; this.src='${item.fallback}';"
+                alt="${item.title}"
+                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-wine/65 via-transparent to-transparent opacity-60 group-hover:opacity-40 transition"></div>
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-wine/75 backdrop-blur-sm gold-border font-sans text-[9px] tracking-[0.22em] text-goldLight">
+                ${item.num}
+              </span>
+            </div>
+
+            <div class="pt-4 pb-2 px-1 text-center">
+              <h3 class="font-display italic text-xl text-ivory group-hover:text-goldLight transition">
+                ${item.num}. ${item.title}
+              </h3>
+            </div>
+          </button>
+
+          <div class="pb-1 flex justify-center">
+            <label class="font-sans text-[9px] tracking-[0.18em] uppercase text-blush/75 hover:text-goldLight border border-gold/30 hover:border-goldLight/70 rounded-full px-3 py-1 cursor-pointer transition">
+              Swap Photo
+              <input type="file" accept="image/*" class="hidden swap-input" data-target="img-${item.id}" data-title="${item.title}" />
+            </label>
+          </div>
+        `;
+
+        card.querySelector('.open-modal').addEventListener('click', () => {
+          const currentSrc = document.getElementById(`img-${item.id}`).src;
+          openLightbox(currentSrc, item.num, item.title, item.note);
+        });
+
+        card.querySelector('.swap-input').addEventListener('change', (e) => {
+          const file = e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            document.getElementById(`img-${item.id}`).src = ev.target.result;
+            showToast(`Previewing "${item.title}"`);
+          };
+          reader.readAsDataURL(file);
+        });
+
+        editorialGrid.appendChild(card);
+      });
+    }
+
+    // Lightbox modal
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxNumber = document.getElementById('lightboxNumber');
+    const lightboxTitle = document.getElementById('lightboxTitle');
+    const lightboxNote = document.getElementById('lightboxNote');
+    const closeLightboxBtn = document.getElementById('closeLightbox');
+
+    function openLightbox(src, num, title, note) {
+      lightboxImg.src = src;
+      lightboxNumber.textContent = `Frame ${num} • In Your Shade`;
+      lightboxTitle.textContent = title;
+      lightboxNote.textContent = note;
+      lightbox.classList.remove('hidden');
+      lightbox.classList.add('flex');
+    }
+
+    function closeLightbox() {
+      lightbox.classList.add('hidden');
+      lightbox.classList.remove('flex');
+    }
+
+    closeLightboxBtn.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    /* =========================================================
+       6. INTERACTIVE "12 SHADES OF US" ENVELOPES
+    ========================================================== */
+    const twelveShades = [
+      { type: 'Reason', text: 'The warmth in your laugh when you forget the world is watching.' },
+      { type: 'Promise', text: 'Redeem for: A slow dinner & dessert of your choice.' },
+      { type: 'Reason', text: 'How every quiet moment with you feels like home.' },
+      { type: 'Promise', text: 'Redeem for: One uninterrupted sunset drive with your playlist.' },
+      { type: 'Reason', text: 'The way you look when you wear your favorite burgundy.' },
+      { type: 'Promise', text: 'Redeem for: A cozy movie night with zero phone distractions.' },
+      { type: 'Reason', text: 'Your patience, your kindness, and your gentle heart.' },
+      { type: 'Promise', text: 'Redeem for: Morning coffee or tea brought straight to you.' },
+      { type: 'Reason', text: 'That unforgettable screenshot: “My heart is yours.”' },
+      { type: 'Promise', text: 'Redeem for: One spontaneous weekend adventure together.' },
+      { type: 'Reason', text: 'How safe and completely myself I feel around you.' },
+      { type: 'Promise', text: 'Redeem for: Every tomorrow I can give you.' },
+    ];
+
+    const envelopesGrid = document.getElementById('envelopesGrid');
+
+    function renderEnvelopes() {
+      envelopesGrid.innerHTML = '';
+      twelveShades.forEach((shade, idx) => {
+        const num = idx + 1;
+        const card = document.createElement('div');
+        card.className = 'flip-card h-36 sm:h-40';
+
+        card.innerHTML = `
+          <div class="flip-card-inner">
+            <!-- Front Sealed Burgundy Envelope -->
+            <div class="flip-face velvet-card flex flex-col items-center justify-center p-4 text-center hover:border-goldLight transition">
+              <span class="font-sans text-[9px] tracking-[0.26em] uppercase text-gold mb-1">Envelope</span>
+              <span class="font-display italic text-3xl text-ivory">${num < 10 ? '0' + num : num}</span>
+              <span class="text-goldLight/80 text-xs mt-2">♥</span>
+            </div>
+
+            <!-- Back Ivory Parchment Note -->
+            <div class="flip-face flip-back parchment-card flex flex-col items-center justify-center p-4 text-center">
+              <span class="font-sans text-[9px] tracking-[0.22em] uppercase text-crimson/70 mb-1.5">${shade.type} ${num}</span>
+              <p class="font-serif italic text-[0.98rem] sm:text-[1.06rem] text-ink leading-snug">
+                ${shade.text}
+              </p>
+            </div>
+          </div>
+        `;
+
+        card.addEventListener('click', () => {
+          card.classList.toggle('is-flipped');
+        });
+
+        envelopesGrid.appendChild(card);
+      });
+    }
+
+    /* =========================================================
+       7. FINALE: LIGHT A WISH & SEND A HUG BURST
+    ========================================================== */
+    const lightWishBtn = document.getElementById('lightWishBtn');
+    const candleFlame = document.getElementById('candleFlame');
+    const wishCard = document.getElementById('wishCard');
+    const hugBtn = document.getElementById('hugBtn');
+    let wishLit = false;
+
+    function spawnBurst(originX, originY, theme, count) {
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('span');
+        el.className = 'burst-particle text-lg sm:text-xl select-none';
+        el.textContent = theme === 'gold' ? (i % 2 === 0 ? '✦' : '•') : '♥';
+        el.style.color =
+          theme === 'gold'
+            ? i % 2 === 0 ? '#f0d78c' : '#d4af37'
+            : i % 2 === 0 ? '#f2c6c2' : '#d4af37';
+
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+        const distance = 60 + Math.random() * 110;
+        el.style.left = `${originX}px`;
+        el.style.top = `${originY}px`;
+        el.style.setProperty('--tx', `${Math.cos(angle) * distance}px`);
+        el.style.setProperty('--ty', `${Math.sin(angle) * distance - 50}px`);
+
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1650);
+      }
+    }
+
+    lightWishBtn.addEventListener('click', (e) => {
+      wishLit = true;
+      candleFlame.classList.remove('opacity-35');
+      candleFlame.classList.add('opacity-100', 'candle-lit-flame');
+      wishCard.classList.remove('hidden');
+      lightWishBtn.textContent = 'Your Wish Is Lit ✦';
+      const rect = e.currentTarget.getBoundingClientRect();
+      spawnBurst(rect.left + rect.width / 2, rect.top, 'gold', 24);
+      showToast('Wish lit for us');
+    });
+
+    hugBtn.addEventListener('click', (e) => {
+      const rect = e.currentTarget.getBoundingClientRect();
+      spawnBurst(rect.left + rect.width / 2, rect.top, 'hearts', 22);
+      showToast('Hug received ♥ Merry Christmas, Ipfilawe');
+    });
+
+    /* =========================================================
+       8. INITIALIZE ON LOAD
+    ========================================================== */
+    window.addEventListener('load', () => {
+      resizeDustCanvas();
+      createParticles();
+      animateDust();
+      renderGallery();
+      renderEnvelopes();
+    });
+  </script>
+</body>
+</html>
